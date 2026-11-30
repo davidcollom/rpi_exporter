@@ -221,12 +221,10 @@ jobs:
         # PRs use the loaded image; pushes pull the just-published image
         # back from GHCR so we verify the actual pushed artifact.
         env:
-          IMAGE: ${{ github.event_name == 'push' && format('{0}:dev', env.GHCR_IMAGE) || 'rpi_exporter_ci_smoke' }}
+          IMAGE: ${{ format('{0}:dev', env.GHCR_IMAGE) }}
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" != "push" ]; then
-            docker tag "$IMAGE" "${{ env.GHCR_IMAGE }}:dev"
-          else
+          if [ "${{ github.event_name }}" == "push" ]; then
             # On push, log out of GHCR first so the pull below exercises
             # the *anonymous* pull path. If the package is private this
             # will fail with 401; if it is public it succeeds.
