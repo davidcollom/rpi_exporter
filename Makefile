@@ -11,7 +11,7 @@ GIT_TAG     ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo 
 BUILD_DATE  ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 
 GO           ?= go
-GO_VERSION   ?= $(shell $(GO) version | awk '{print $$3}' | sed -E 's/^go([0-9]+\.[0-9]+).*/\1/')
+GO_VERSION   ?= $(shell awk '/^go /{print $$2; exit}' go.mod)
 GOOS         ?= $(shell $(GO) env GOOS)
 GOARCH       ?= $(shell $(GO) env GOARCH)
 

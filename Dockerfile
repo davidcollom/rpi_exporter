@@ -11,7 +11,7 @@
 #          /usr/bin/vcgencmd from the host (mounted by the daemonset).
 #
 
-ARG GO_VERSION=1.27
+ARG GO_VERSION=1.27.4
 
 # --------------------------- build stage ---------------------------
 FROM docker.io/library/golang:${GO_VERSION}-alpine AS build
