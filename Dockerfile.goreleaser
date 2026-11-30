@@ -12,7 +12,7 @@
 # path, not a static one. The buildx `$TARGETPLATFORM` is one of
 # `linux/amd64`, `linux/arm64`, or `linux/arm/v7`.
 
-ARG GO_VERSION=1.27
+ARG GO_VERSION=1.27.4
 
 FROM golang:${GO_VERSION}-alpine AS src
 ARG TARGETPLATFORM
